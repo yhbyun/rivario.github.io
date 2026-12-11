@@ -12,6 +12,7 @@ Personal portfolio site for rivario.com: a single-page Next.js 15 (App Router, R
 npm run dev     # dev server with Turbopack, http://localhost:3000
 npm run build   # static export to ./out (this is what CI deploys)
 npm run lint    # next lint (next/core-web-vitals + next/typescript)
+npm run export:bookmarks  # snapshot Markly bookmarks into src/data + public/bookmarks/thumbs
 ```
 
 There is no test suite. `npm run build` is the check that matters: CI runs `npm ci && npm run build` on Node 24 for every PR and push to `main`.
@@ -25,9 +26,14 @@ There is no test suite. `npm run build` is the check that matters: CI runs `npm 
 ## Structure
 
 - `src/app/layout.tsx` — `<head>` content: Google Analytics (gtag), OG/Twitter meta, canonical URL, and the Google Fonts link (Host Grotesk, Atkinson Hyperlegible Mono). Fonts load via `<link>`, not `next/font`.
-- `src/app/page.tsx` — renders `<Portfolio />` only.
-- `src/components/Portfolio.tsx` — the whole page (client component): nav, intro, sections, contact, footer, plus the dark-mode toggle.
+- `src/app/page.tsx` — renders `<Portfolio />` (`src/components/Portfolio.tsx`): intro, topic.bz, About, Contact.
+- `src/app/bookmarks/page.tsx` — `/bookmarks/`, rendered at build time from `src/data/bookmarks.json`.
+- `src/components/SiteNav.tsx` — shared nav and the dark-mode toggle. Section links are `/#about`, `/#contact`; on the home page they smooth-scroll via `scrollToSection`. `SiteFooter.tsx` is the shared footer.
 - `public/` — portrait images and `public/work/*.jpg` topic.bz screenshots.
+
+## Bookmarks data
+
+`scripts/export-markly.mjs` reads a local Markly SQLite database (sibling project, default `../../project/markly/server/data/markly.db`, override with `--db`/`MARKLY_DB`) with `node:sqlite`, read-only. It exports every bookmark of one user (`--email` when the DB has several users), including private ones, and copies ready screenshots from `<DATA_DIR>/thumbnails/` to `public/bookmarks/thumbs/`, clearing that folder first. `src/data/bookmarks.json` and the thumbs are committed generated output: regenerate them rather than editing by hand. Use absolute `/bookmarks/thumbs/...` image paths; relative paths only resolve on the root page.
 
 ## Styling
 
@@ -37,7 +43,7 @@ Tailwind v4 is imported, but the page is styled with plain semantic CSS classes 
 - `base.css` — imported into `layer(base)`: resets, heading/paragraph defaults, and the `[data-slot]` image treatment (duotone filter on images placed inside a `data-slot` wrapper, e.g. the portrait).
 - `globals.css` — overrides colors to the light ("paper") palette under `:root:not(.dark)`, defines the `dark` custom variant, and holds all component classes.
 
-Theme: `Portfolio.tsx` toggles the `dark` class on `<html>` and persists it in `localStorage.theme`, falling back to `prefers-color-scheme`. Light mode is the CSS default when `.dark` is absent.
+Theme: `SiteNav.tsx` toggles the `dark` class on `<html>` and persists it in `localStorage.theme`, falling back to `prefers-color-scheme`. Light mode is the CSS default when `.dark` is absent.
 
 ## Design notes
 
