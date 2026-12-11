@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { sharedOpenGraph, sharedTwitter } from "./shared-metadata";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://rivario.com"),
   title: "rivario.com",
   description: "Portfolio of YongHun Byun, a web developer specializing in Laravel, PHP, and JavaScript. Building efficient and scalable web solutions.",
+  // Each page sets its own canonical URL and og:url; these are the home page's.
+  alternates: { canonical: "/" },
+  openGraph: { ...sharedOpenGraph, url: "/" },
+  twitter: sharedTwitter,
 };
 
 export default function RootLayout({
@@ -26,17 +32,6 @@ export default function RootLayout({
             `,
           }}
         />
-        <meta property="og:title" content="rivario.com" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://rivario.com" />
-        <meta property="og:image" content="https://avatars2.githubusercontent.com/u/946080?s=460" />
-        <meta property="og:site_name" content="rivario.com" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="rivario.com" />
-        <meta name="twitter:description" content="Portfolio of YongHun Byun, a web developer specializing in Laravel, PHP, and JavaScript. Building efficient and scalable web solutions." />
-        <meta name="twitter:image" content="https://avatars2.githubusercontent.com/u/946080?s=460" />
-        <meta name="twitter:site" content="@yonghunbyun" />
-        <link rel="canonical" href="https://rivario.com"></link>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400&display=swap" rel="stylesheet" />

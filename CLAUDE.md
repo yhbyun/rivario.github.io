@@ -25,7 +25,7 @@ There is no test suite. `npm run build` is the check that matters: CI runs `npm 
 
 ## Structure
 
-- `src/app/layout.tsx` — `<head>` content: Google Analytics (gtag), OG/Twitter meta, canonical URL, and the Google Fonts link (Host Grotesk, Atkinson Hyperlegible Mono). Fonts load via `<link>`, not `next/font`.
+- `src/app/layout.tsx` — Google Analytics (gtag) and the Google Fonts link (Host Grotesk, Atkinson Hyperlegible Mono) in `<head>`; fonts load via `<link>`, not `next/font`. Canonical, Open Graph and Twitter tags come from the `metadata` export (`metadataBase` is https://rivario.com), never from raw `<meta>`/`<link>` tags, or they duplicate Next's. A page that sets `openGraph` replaces the layout's object, so new pages spread `sharedOpenGraph` from `src/app/shared-metadata.ts` and set their own `alternates.canonical` and `openGraph.url`.
 - `src/app/page.tsx` — renders `<Portfolio />` (`src/components/Portfolio.tsx`): intro, topic.bz, About, Contact.
 - `src/app/bookmarks/page.tsx` — `/bookmarks/`, rendered at build time from `src/data/bookmarks.json`.
 - `src/components/SiteNav.tsx` — shared nav and the dark-mode toggle. Section links are `/#about`, `/#contact`; on the home page they smooth-scroll via `scrollToSection`. `SiteFooter.tsx` is the shared footer.

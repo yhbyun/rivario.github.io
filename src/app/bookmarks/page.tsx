@@ -3,10 +3,13 @@ import Image from 'next/image';
 import SiteNav from '../../components/SiteNav';
 import SiteFooter from '../../components/SiteFooter';
 import data from '../../data/bookmarks.json';
+import { sharedOpenGraph } from '../shared-metadata';
 
 export const metadata: Metadata = {
   title: 'Bookmarks · rivario.com',
   description: 'Pages YongHun Byun has saved, exported from Markly.',
+  alternates: { canonical: '/bookmarks/' },
+  openGraph: { ...sharedOpenGraph, url: '/bookmarks/' },
 };
 
 type Bookmark = {
