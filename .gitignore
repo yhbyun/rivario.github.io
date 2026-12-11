@@ -43,3 +43,6 @@ next-env.d.ts
 # agent tooling state
 .omc/
 .hallmark/
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
