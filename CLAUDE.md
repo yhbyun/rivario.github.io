@@ -1,0 +1,44 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Personal portfolio site for rivario.com: a single-page Next.js 15 (App Router, React 19, TypeScript) site exported as static HTML and served by GitHub Pages. The page is deliberately a short, one-column document about real work (topic.bz at Exporum), not a template-style portfolio.
+
+## Commands
+
+```bash
+npm run dev     # dev server with Turbopack, http://localhost:3000
+npm run build   # static export to ./out (this is what CI deploys)
+npm run lint    # next lint (next/core-web-vitals + next/typescript)
+```
+
+There is no test suite. `npm run build` is the check that matters: CI runs `npm ci && npm run build` on Node 24 for every PR and push to `main`.
+
+## Deployment
+
+`.github/workflows/deploy.yml` builds on PRs and pushes to `main`; only a push to `main` uploads `./out` and deploys to GitHub Pages. Pushing to `main` publishes the live site.
+
+`next.config.ts` sets `output: 'export'`, `trailingSlash: true` and `images.unoptimized: true`. Anything requiring a server (API routes, middleware, SSR, `next/image` optimization, dynamic routes without `generateStaticParams`) will break the export.
+
+## Structure
+
+- `src/app/layout.tsx` — `<head>` content: Google Analytics (gtag), OG/Twitter meta, canonical URL, and the Google Fonts link (Host Grotesk, Atkinson Hyperlegible Mono). Fonts load via `<link>`, not `next/font`.
+- `src/app/page.tsx` — renders `<Portfolio />` only.
+- `src/components/Portfolio.tsx` — the whole page (client component): nav, intro, sections, contact, footer, plus the dark-mode toggle.
+- `public/` — portrait images and `public/work/*.jpg` topic.bz screenshots.
+
+## Styling
+
+Tailwind v4 is imported, but the page is styled with plain semantic CSS classes (`.doc`, `.intro`, `.block`, `.shots`, `.contact`, …) rather than utility classes. CSS is layered:
+
+- `tokens.css` — `@theme static` design tokens (type scale, colors, fonts, radii) plus `:root` spacing/z-index/gutter variables. The token defaults are the **dark** ("graphite") palette.
+- `base.css` — imported into `layer(base)`: resets, heading/paragraph defaults, and the `[data-slot]` image treatment (duotone filter on images placed inside a `data-slot` wrapper, e.g. the portrait).
+- `globals.css` — overrides colors to the light ("paper") palette under `:root:not(.dark)`, defines the `dark` custom variant, and holds all component classes.
+
+Theme: `Portfolio.tsx` toggles the `dark` class on `<html>` and persists it in `localStorage.theme`, falling back to `prefers-color-scheme`. Light mode is the CSS default when `.dark` is absent.
+
+## Design notes
+
+The `/* Hallmark · … */` comments at the top of `globals.css` record the design decisions from the Hallmark design skill (what was cut, reworded, or waived, and why). Read them before changing layout or copy; they explain choices that would otherwise look like omissions (no skill chips, no stack credit in the footer, plain section labels, a 40rem text measure with wider screenshots). `.hallmark/` and `.omc/` are local tool state and are gitignored.
