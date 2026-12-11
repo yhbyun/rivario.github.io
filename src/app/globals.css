@@ -1,28 +1,99 @@
+/* Hallmark · shape: Long Document (draw f44861) · genre: modern-minimal · theme: Console (deal 3/3, seed personal-portfolio-laravel-php-132c·57881dca·2026-12-11·r0) · redesign: full
+ * hero: Corridor (one text column, the draw's posture, restored) · nav: slab · footer: colophon · imagery: screenshots 2 (topic.bz, captured) and the owner's portrait · signature: topic.bz shown as it runs, two captures wider than the text · console: paper (light) and graphite (.dark), switched by the existing toggle
+ * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: H, a document has no big object; the captures break the column to carry the weight */
+/* Hallmark · second pass at the owner's word that the first read as AI-made: the stack bento, the slogan heads and the statement footer are cut; the page is a short document about real work */
+/* Hallmark · waive 78 · section heads at title size under a 3rem name · a one-column document where a head is a plain label, not a section banner */
+/* Hallmark · waive 77 · text held to a 40rem measure, the captures run wider · a document page, the owner asked for less design, not more */
+/* Hallmark · waive 44c · the intro is a name, two sentences and a portrait, then the topic.bz captures start on the first screen · a document page shows its work above the fold instead of padding the intro */
+/* Hallmark · waive 59 · one even 64px rhythm parted by hairlines · a short document, like a letter, reads in one tempo */
+/* Hallmark · dropped "Built with React & Tailwind CSS." · 66 names it: a stack credit in the footer is decoration, not a fact a visitor needs */
+/* Hallmark · reworded "About Me", "My Story", "Skills & Technologies", "Let's Work Together" to "About", "topic.bz", "Contact" · plain labels for a document page */
+/* Hallmark · reworded "© 2025" to the build year · a fixed year went stale */
+/* Hallmark · dismissed 41 · the light-mode slot sits on the paper colourway (L 98%), not the graphite default the linter resolves; it holds only an image */
+/* Hallmark · added topic.bz (B2B marketplace at Exporum) with its link and two captures of it · supplied by the owner */
+/* Hallmark · reworded "rivario.com" from an h1 in the nav to a home link · F21, the name is now the page's one h1 */
+/* Hallmark · dropped the three icon tiles and the skill chips · 3 and 69 name them; their facts are in the About prose */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Console, paper colourway: the default when no .dark class is set */
+:root:not(.dark) {
+  color-scheme: light;
+  --color-paper: oklch(98% 0.006 85);
+  --color-paper-2: oklch(95.5% 0.008 85);
+  --color-paper-3: oklch(92.5% 0.009 85);
+  --color-ink: oklch(19% 0.01 60);
+  --color-ink-2: oklch(30% 0.01 60);
+  --color-muted: oklch(45% 0.012 60);
+  --color-rule: oklch(87% 0.008 70);
+  --color-rule-2: oklch(74% 0.01 70);
+  --color-accent: oklch(54% 0.14 70);
+  --color-accent-ink: oklch(99% 0.004 85);
+  --color-accent-soft: oklch(92% 0.04 80);
+  --color-focus: oklch(54% 0.14 70);
+  --color-cool: oklch(50% 0.14 250);
+  --color-cool-soft: oklch(93% 0.03 245);
 }
+.dark { color-scheme: dark; }
+/* the duotone maps shadows to the deepest step; on paper the deepest step is the ink */
+:root:not(.dark) [data-slot]:has(> img) { background: var(--color-paper); }
+:root:not(.dark) [data-slot]:has(> img)::before { background: var(--color-ink); }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* The document: one column, captures wider than the text */
+.doc { width: 100%; max-width: calc(64rem + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.doc > *, .nav__inner { min-width: 0; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* Chrome */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 60px; }
+.wordmark { font-weight: 500; text-decoration: none; }
+.nav__links { display: flex; align-items: center; gap: var(--space-lg); }
+.nav__link { font-size: var(--text-sm); color: var(--color-muted); text-decoration: none; padding-block: var(--space-xs); transition: color var(--dur-short) var(--ease-out); }
+.nav__link:hover { color: var(--color-ink); }
+.nav__link:active { color: var(--color-accent); }
+.btn { display: inline-flex; align-items: center; justify-content: center; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); cursor: pointer; transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { border-color: var(--color-rule-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn--icon { min-height: 36px; min-width: 36px; padding: var(--space-xs); }
+.link { text-decoration-color: var(--color-rule-2); transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
+.link:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+.link:active { color: var(--color-ink); }
+.link--strong { color: var(--color-accent); text-decoration-color: currentColor; font-weight: 500; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Text */
+.intro { max-width: 40rem; }
+.block > h2, .block > p, .block > dl { max-width: 40rem; }
+.intro { padding-block: var(--space-3xl) var(--space-2xl); display: grid; gap: var(--space-md); }
+.intro h1 { font-size: var(--text-3xl); max-width: none; margin-top: var(--space-md); }
+.intro .lead { color: var(--color-ink-2); max-width: none; }
+.portrait { width: 88px; aspect-ratio: 1; border-radius: 50%; }
+.portrait > img { object-position: 50% 20%; }
+.block { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); display: grid; gap: var(--space-md); }
+.block h2 { font-size: var(--text-title); letter-spacing: -0.01em; margin-bottom: var(--space-2xs); }
+.block p { color: var(--color-ink-2); line-height: 1.65; }
+
+/* Captures: wider than the text, in colour, a 1px edge */
+.shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); margin-top: var(--space-lg); }
+.shot { margin: 0; display: grid; gap: var(--space-xs); min-width: 0; }
+.shot img { width: 100%; height: auto; border-radius: var(--radius-pill); outline: var(--rule-hair) solid var(--color-rule); outline-offset: -1px; }
+.shot figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Contact */
+.contact { margin: 0; display: grid; gap: var(--space-sm); }
+.contact > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-md); }
+.contact dt { color: var(--color-muted); }
+.contact dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+
+.footer { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+
+@media (max-width: 40rem) {
+  .shots { grid-template-columns: minmax(0, 1fr); }
+  .intro { padding-top: var(--space-2xl); }
+  .contact > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .nav__links { gap: var(--space-md); }
 }
