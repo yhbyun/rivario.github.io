@@ -1,72 +1,13 @@
 'use client'
 
-import React, { useState, useEffect } from 'react';
-import { Moon, Sun } from 'lucide-react';
 import Image from "next/image";
+import SiteNav, { scrollToSection } from './SiteNav';
+import SiteFooter from './SiteFooter';
 
 export default function Portfolio() {
-  const [darkMode, setDarkMode] = useState<boolean>(false);
-
-  useEffect(() => {
-    try {
-      const theme = localStorage.getItem('theme');
-      if (theme === 'dark' || (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-        setDarkMode(true);
-      } else {
-        setDarkMode(false);
-      }
-    } catch (error) {
-      console.error('Error reading theme from localStorage:', error);
-      setDarkMode(false); // Default to light mode if there's an error
-    }
-  }, []);
-
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [darkMode]);
-
-  const toggleDarkMode = (): void => {
-    setDarkMode(!darkMode);
-  };
-
-  // Smooth scroll handler (instant under reduced motion)
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const el = document.getElementById(id);
-    if (el) {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-    }
-  };
-
-  const year = new Date().getFullYear();
-
   return (
     <div>
-      {/* Navigation */}
-      <nav className="nav" aria-label="Main">
-        <div className="doc nav__inner">
-          <a href="#" className="wordmark" aria-label="rivario.com, home">rivario.com</a>
-          <div className="nav__links">
-            <a href="#about" onClick={e => handleNavClick(e, 'about')} className="nav__link">About</a>
-            <a href="#contact" onClick={e => handleNavClick(e, 'contact')} className="nav__link">Contact</a>
-            <button
-              type="button"
-              onClick={toggleDarkMode}
-              className="btn btn--icon"
-              aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              {darkMode ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-            </button>
-          </div>
-        </div>
-      </nav>
+      <SiteNav />
 
       <main className="doc">
         {/* Intro */}
@@ -118,7 +59,7 @@ export default function Portfolio() {
           </p>
           <p>
             I&apos;m open to new opportunities and projects.{' '}
-            <a href="#contact" onClick={e => handleNavClick(e, 'contact')} className="link">Get in touch</a>{' '}
+            <a href="#contact" onClick={e => scrollToSection(e, 'contact')} className="link">Get in touch</a>{' '}
             with a question, or just to say hi.
           </p>
         </section>
@@ -143,12 +84,7 @@ export default function Portfolio() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="doc">
-        <div className="footer">
-          <p>© {year} rivario.com</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
