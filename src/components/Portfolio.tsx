@@ -27,7 +27,7 @@ export default function Portfolio() {
         </section>
 
         {/* Work */}
-        <section className="block" aria-labelledby="work-title">
+        <section id="topicbz" className="block" aria-labelledby="work-title">
           <h2 id="work-title">topic.bz</h2>
           <p>
             Buyers find products from companies that exhibited at Cafe Show Seoul and other Exporum trade
