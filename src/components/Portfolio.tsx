@@ -1,7 +1,7 @@
 'use client'
 
 import Image from "next/image";
-import SiteNav, { scrollToSection } from './SiteNav';
+import SiteNav from './SiteNav';
 import SiteFooter from './SiteFooter';
 
 export default function Portfolio() {
@@ -46,6 +46,26 @@ export default function Portfolio() {
           </div>
         </section>
 
+        {/* Side project */}
+        <section id="laravelrocks" className="block" aria-labelledby="laravelrocks-title">
+          <h2 id="laravelrocks-title">laravelrocks</h2>
+          <p>
+            <a href="https://laravelrocks.com" className="link">laravelrocks.com</a> is my Korean-language
+            blog about Laravel. For years it collected tips. Now that Laravel Rust and Laravel Go are in beta,
+            each post takes one feature and puts the PHP, Rust and Go versions side by side.
+          </p>
+          <div className="shots">
+            <figure className="shot">
+              <Image src="work/laravelrocks-home.jpg" alt="The laravelrocks home page: the headline “Laravel, 이제 PHP · Rust · Go” over a list of featured posts" width={2000} height={1250} />
+              <figcaption>The home page, in Korean.</figcaption>
+            </figure>
+            <figure className="shot">
+              <Image src="work/laravelrocks-post.jpg" alt="A laravelrocks post: a route definition under PHP, Rust and Go tabs" width={2000} height={1250} />
+              <figcaption>A post, with the code under PHP, Rust and Go tabs.</figcaption>
+            </figure>
+          </div>
+        </section>
+
         {/* About Section */}
         <section id="about" className="block">
           <h2>About</h2>
@@ -54,13 +74,11 @@ export default function Portfolio() {
             needs, so it&apos;s where I start.
           </p>
           <p>
-            Around it: PHP and JavaScript, MySQL, Docker and Git, and RESTful APIs between the pieces. I work
-            across the stack, from frontend to backend and from the database to deployment.
+            Around it I use PHP and JavaScript, MySQL, Docker and Git, with REST APIs between the pieces. I
+            work across the stack, from the database to deployment.
           </p>
           <p>
-            I&apos;m open to new opportunities and projects.{' '}
-            <a href="#contact" onClick={e => scrollToSection(e, 'contact')} className="link">Get in touch</a>{' '}
-            with a question, or just to say hi.
+            I&apos;m open to new opportunities and projects.
           </p>
         </section>
 

@@ -13,6 +13,7 @@
 /* Hallmark · dismissed 41 · the light-mode slot sits on the paper colourway (L 98%), not the graphite default the linter resolves; it holds only an image */
 /* Hallmark · added topic.bz (B2B marketplace at Exporum) with its link and two captures of it · supplied by the owner */
 /* Hallmark · reworded "rivario.com" from an h1 in the nav to a home link · F21, the name is now the page's one h1 */
+/* Hallmark · added laravelrocks (the owner's Korean Laravel blog) as a block after topic.bz, with a nav link and two captures (home, a post's PHP/Rust/Go tabs) like topic.bz's · supplied by the owner, who asked for both */
 /* Hallmark · dropped the three icon tiles and the skill chips · 3 and 69 name them; their facts are in the About prose */
 @import "tailwindcss";
 @import "./tokens.css";

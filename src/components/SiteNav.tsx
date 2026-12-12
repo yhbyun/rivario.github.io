@@ -60,6 +60,7 @@ export default function SiteNav() {
       <div className="doc nav__inner">
         <Link href="/" className="wordmark" aria-label="rivario.com, home">rivario.com</Link>
         <div className="nav__links">
+          {sectionLink('laravelrocks', 'laravelrocks')}
           {sectionLink('about', 'About')}
           <Link href="/bookmarks/" className="nav__link" aria-current={onBookmarks ? 'page' : undefined}>Bookmarks</Link>
           {sectionLink('contact', 'Contact')}
