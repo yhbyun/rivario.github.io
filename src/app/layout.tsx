@@ -5,7 +5,7 @@ import { sharedOpenGraph, sharedTwitter } from "./shared-metadata";
 export const metadata: Metadata = {
   metadataBase: new URL("https://rivario.com"),
   title: "rivario.com",
-  description: "YongHun Byun is a web developer in South Korea who builds and runs topic.bz at Exporum and writes laravelrocks.com, a Korean blog about Laravel.",
+  description: "Rivario Byun is a web developer in South Korea who builds and runs topic.bz at Exporum and writes laravelrocks.com, a Korean blog about Laravel.",
   // Each page sets its own canonical URL and og:url; these are the home page's.
   alternates: { canonical: "/" },
   openGraph: { ...sharedOpenGraph, url: "/" },

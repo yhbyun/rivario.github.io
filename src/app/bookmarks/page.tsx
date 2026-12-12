@@ -7,7 +7,7 @@ import { sharedOpenGraph } from '../shared-metadata';
 
 export const metadata: Metadata = {
   title: 'Bookmarks · rivario.com',
-  description: 'Pages YongHun Byun has saved, exported from Markly.',
+  description: 'Pages Rivario Byun has saved, exported from Markly.',
   alternates: { canonical: '/bookmarks/' },
   openGraph: { ...sharedOpenGraph, url: '/bookmarks/' },
 };

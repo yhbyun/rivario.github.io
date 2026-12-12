@@ -12,10 +12,10 @@ export default function Portfolio() {
       <main className="doc">
         {/* Intro */}
         <section className="intro" aria-label="Introduction">
-          <div className="portrait" data-slot="portrait" data-alt="A portrait of YongHun Byun">
+          <div className="portrait" data-slot="portrait" data-alt="A portrait of Rivario Byun">
             <Image src="profile2.png" alt="" width={441} height={565} priority />
           </div>
-          <h1>YongHun Byun</h1>
+          <h1>Rivario Byun</h1>
           <p className="lead">
             I&apos;m a web developer in South Korea. At Exporum I build and run{' '}
             <a href="https://topic.bz" className="link">topic.bz</a>, a B2B marketplace for Korean products.

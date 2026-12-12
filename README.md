@@ -1,6 +1,6 @@
 # rivario.com
 
-Source for [rivario.com](https://rivario.com), the personal site of YongHun Byun: a single page about the work, built with Next.js and served by GitHub Pages.
+Source for [rivario.com](https://rivario.com), the personal site of Rivario Byun: a single page about the work, built with Next.js and served by GitHub Pages.
 
 ## Development
 
