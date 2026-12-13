@@ -14,6 +14,8 @@
 /* Hallmark · added topic.bz (B2B marketplace at Exporum) with its link and two captures of it · supplied by the owner */
 /* Hallmark · reworded "rivario.com" from an h1 in the nav to a home link · F21, the name is now the page's one h1 */
 /* Hallmark · added laravelrocks (the owner's Laravel blog) as a block after topic.bz, with a nav link and two captures (home, a post's PHP/Rust/Go tabs) like topic.bz's · supplied by the owner, who asked for both */
+/* Hallmark · layout pass (owner picked option A over a big name): the intro leads with a statement of the work at display-s, the name drops to a byline; projects go two-column above 60rem (text sticky in a 17rem column, captures stacked beside it); Open source becomes aligned columns (name, what, tech, stars); the portrait moves from the intro to About, 4:5 beside the prose */
+/* Hallmark · technical rework at the owner's request: the intro ends in a `php artisan about` block (Now / Stack / Code, real facts: Exporum, the owner's own stack, GitHub since 2011, 352 public repos, 808 Packagist installs; topic.bz's own stack stays private at the owner's word), the page's one terminal and its one mono face, three columns as wide as the captures, one on phones; an Open source block lists four repos (three most-starred plus ghost-player, the owner's pick) as plain rows, stars as data where there are any; the intro's email line is cut, Contact carries it; About grows a stack paragraph and the ritmo-romantica side project. Nav unchanged */
 /* Hallmark · accent changed from Console's amber to Laravel red (#FF2D20 dark, #c8231a light for 5.4:1 on paper) · the owner works mostly in Laravel and runs laravelrocks; amber came from the theme draw, not from anything about the owner. Used only where the accent already was: the email link, link hover, focus */
 /* Hallmark · replaced the create-next-app favicon with a Laravel-red "r" on graphite (icon.svg, apple-icon.png, favicon.ico) · drawn as strokes so no font has to load */
 /* Hallmark · after a design review: intro padding cut to 64/40px (40px on phones) so the topic.bz captures show on a 1280x800 first screen, as waive 44c intended; links underlined again (Tailwind's preflight had removed the line, so only the coloured email link read as a link), the underline in muted; each capture links to the page it shows; Contact items 24px apart on phones. Kept the 40rem text measure (waive 77) */
@@ -70,16 +72,51 @@
 .link--strong { color: var(--color-accent); text-decoration-color: currentColor; font-weight: 500; }
 
 /* Text */
-.intro { max-width: 40rem; }
+.intro { min-width: 0; }
+.intro > :not(.artisan) { max-width: 40rem; }
 .block > h2, .block > p, .block > dl { max-width: 40rem; }
 .intro { padding-block: var(--space-2xl) var(--space-xl); display: grid; gap: var(--space-md); }
-.intro h1 { font-size: var(--text-3xl); max-width: none; margin-top: var(--space-md); }
-.intro .lead { color: var(--color-ink-2); max-width: none; }
-.portrait { width: 88px; aspect-ratio: 1; border-radius: 50%; }
+/* The intro leads with what the owner does; the name is a byline */
+.intro .byline { font-size: var(--text-md); font-weight: 500; letter-spacing: 0; line-height: 1.4; max-width: none; margin: 0; }
+.byline span { margin-left: 0.5ch; color: var(--color-muted); font-weight: 400; }
+.intro .statement { max-width: 15ch; margin-top: var(--space-2xs); font-family: var(--font-display); font-size: var(--text-display-s); font-weight: 500; line-height: 1.04; letter-spacing: -0.035em; color: var(--color-ink); text-wrap: balance; }
+.intro .lead { color: var(--color-ink-2); }
+.portrait { width: 100%; aspect-ratio: 4 / 5; border-radius: var(--radius-card); }
 .portrait > img { object-position: 50% 20%; }
 .block { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); display: grid; gap: var(--space-md); }
 .block h2 { font-size: var(--text-title); letter-spacing: -0.01em; margin-bottom: var(--space-2xs); }
 .block p { color: var(--color-ink-2); line-height: 1.65; }
+
+/* artisan about: the intro's facts in the shape of Laravel's own CLI output, the page's one terminal */
+.artisan { min-width: 0; margin: var(--space-md) 0 0; padding: var(--space-md) var(--space-lg); background: var(--color-paper-2); border-radius: var(--radius-card); font-family: var(--font-outlier); font-size: var(--text-sm); line-height: 1.75; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm) var(--space-xl); }
+.artisan__cmd { grid-column: 1 / -1; }
+.artisan__cmd { color: var(--color-muted); }
+.artisan__cmd > span { color: var(--color-accent); }
+.artisan__section { margin: 0; min-width: 0; }
+.artisan__title { color: var(--color-accent); }
+.artisan__row { margin: 0; padding-left: 2ch; display: flex; align-items: baseline; gap: 1ch; min-width: 0; }
+.artisan__key { color: var(--color-ink-2); white-space: nowrap; }
+.artisan__dots { flex: 1 1 0; min-width: 2ch; overflow: hidden; white-space: nowrap; color: var(--color-rule-2); }
+.artisan__dots::before { content: "................................................................................................................................"; }
+.artisan__value { color: var(--color-ink); white-space: nowrap; }
+
+/* Open source: plain rows, a hairline between them */
+.repos { list-style: none; margin: 0; padding: 0; }
+.repo { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) minmax(0, 10rem) 5.5rem; column-gap: var(--space-lg); align-items: baseline; padding-block: var(--space-sm); }
+.repo + .repo { border-top: var(--rule-hair) solid var(--color-rule); }
+.repo__name { font-weight: 500; overflow-wrap: anywhere; justify-self: start; }
+.block .repo__what { margin: 0; font-size: var(--text-sm); line-height: 1.55; }
+.repo__tech, .repo__stars { font-size: var(--text-sm); color: var(--color-muted); }
+.repo__stars { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Projects: text in a narrow column that stays in view, captures stacked beside it */
+.project { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); column-gap: var(--space-xl); align-items: start; }
+.project__text { position: sticky; top: calc(60px + var(--space-lg)); display: grid; gap: var(--space-md); }
+.project .shots { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+
+/* About: the portrait beside the prose */
+.about { grid-template-columns: minmax(0, 12rem) minmax(0, 40rem); column-gap: var(--space-xl); align-items: start; }
+.about__text { display: grid; gap: var(--space-md); }
 
 /* Captures: wider than the text, in colour, a 1px edge */
 .shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); margin-top: var(--space-lg); }
@@ -109,10 +146,23 @@
 
 .footer { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
 
+@media (max-width: 60rem) {
+  .project { grid-template-columns: minmax(0, 1fr); }
+  .project__text { position: static; }
+  .project .shots { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: var(--space-lg); }
+  .repo { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-2xs); }
+  .repo__name { grid-column: 1; grid-row: 1; }
+  .repo__stars { grid-column: 2; grid-row: 1; }
+  .block .repo__what, .repo__tech { grid-column: 1 / -1; }
+}
 @media (max-width: 40rem) {
-  .shots, .marks { grid-template-columns: minmax(0, 1fr); }
+  .shots, .marks, .project .shots { grid-template-columns: minmax(0, 1fr); }
+  .about { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
+  .about .portrait { width: 8rem; }
   .intro { padding-top: var(--space-xl); }
   .contact { gap: var(--space-lg); }
+  .artisan { grid-template-columns: minmax(0, 1fr); padding: var(--space-sm) var(--space-md); font-size: var(--text-xs); }
+  .artisan__row { padding-left: 1ch; }
   .contact > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 /* Narrow phones: four links and the toggle do not fit beside the wordmark. The wordmark and the
