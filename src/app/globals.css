@@ -17,7 +17,7 @@
 /* Hallmark · layout pass (owner picked option A over a big name): the intro leads with a statement of the work at display-s, the name drops to a byline; projects go two-column above 60rem (text sticky in a 17rem column, captures stacked beside it); Open source becomes aligned columns (name, what, tech, stars); the portrait moves from the intro to About, 4:5 beside the prose */
 /* Hallmark · technical rework at the owner's request: the intro ends in a `php artisan about` block (Now / Stack / Code, real facts: Exporum, the owner's own stack, GitHub since 2011, 352 public repos, 808 Packagist installs; topic.bz's own stack stays private at the owner's word), the page's one terminal and its one mono face, three columns as wide as the captures, one on phones; an Open source block lists four repos (three most-starred plus ghost-player, the owner's pick) as plain rows, stars as data where there are any; the intro's email line is cut, Contact carries it; About grows a stack paragraph and the ritmo-romantica side project. Nav unchanged */
 /* Hallmark · accent changed from Console's amber to Laravel red (#FF2D20 dark, #c8231a light for 5.4:1 on paper) · the owner works mostly in Laravel and runs laravelrocks; amber came from the theme draw, not from anything about the owner. Used only where the accent already was: the email link, link hover, focus */
-/* Hallmark · replaced the create-next-app favicon with a Laravel-red "r" on graphite (icon.svg, apple-icon.png, favicon.ico) · drawn as strokes so no font has to load */
+/* Hallmark · mark is a white `>_` prompt on a Laravel-red tile, as laravelrocks.com does (icon.svg, apple-icon.png, favicon.ico, and 24px beside the nav wordmark) · the prompt echoes the intro's artisan block; drawn as strokes so no font has to load; the tile keeps #FF2D20 in both themes because it is a logo, not text */
 /* Hallmark · after a design review: intro padding cut to 64/40px (40px on phones) so the topic.bz captures show on a 1280x800 first screen, as waive 44c intended; links underlined again (Tailwind's preflight had removed the line, so only the coloured email link read as a link), the underline in muted; each capture links to the page it shows; Contact items 24px apart on phones. Kept the 40rem text measure (waive 77) */
 /* Hallmark · dropped the three icon tiles and the skill chips · 3 and 69 name them; their facts are in the About prose */
 @import "tailwindcss";
@@ -56,7 +56,8 @@
 /* Chrome */
 .nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 60px; }
-.wordmark { font-weight: 500; text-decoration: none; }
+.wordmark { display: inline-flex; align-items: center; gap: var(--space-sm); font-weight: 500; text-decoration: none; }
+.wordmark__mark { width: 24px; height: 24px; flex: none; }
 .nav__links { display: flex; align-items: center; gap: var(--space-lg); }
 .nav__link { font-size: var(--text-sm); color: var(--color-muted); text-decoration: none; padding-block: var(--space-xs); transition: color var(--dur-short) var(--ease-out); }
 .nav__link:hover { color: var(--color-ink); }

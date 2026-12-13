@@ -58,7 +58,13 @@ export default function SiteNav() {
   return (
     <nav className="nav" aria-label="Main">
       <div className="doc nav__inner">
-        <Link href="/" className="wordmark" aria-label="rivario.com, home">rivario.com</Link>
+        <Link href="/" className="wordmark" aria-label="rivario.com, home">
+          <svg className="wordmark__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#FF2D20" />
+            <path d="M8 9.5L14.5 16L8 22.5M16.5 22.5H24.5" fill="none" stroke="#fff" strokeWidth="4.2" />
+          </svg>
+          rivario.com
+        </Link>
         <div className="nav__links">
           {sectionLink('topicbz', 'topic.bz')}
           {sectionLink('laravelrocks', 'laravelrocks')}
