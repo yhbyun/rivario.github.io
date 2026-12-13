@@ -36,11 +36,15 @@ export default function Portfolio() {
           </p>
           <div className="shots">
             <figure className="shot">
-              <Image src="work/topicbz-home.jpg" alt="The topic.bz home page: a search bar over a photograph of a trade show floor" width={2000} height={1250} />
+              <a href="https://topic.bz/" className="shot__link">
+                <Image src="work/topicbz-home.jpg" alt="The topic.bz home page: a search bar over a photograph of a trade show floor" width={2000} height={1250} />
+              </a>
               <figcaption>The home page.</figcaption>
             </figure>
             <figure className="shot">
-              <Image src="work/topicbz-products.jpg" alt="The topic.bz product list, filtered by category and trade show" width={2000} height={1250} />
+              <a href="https://topic.bz/products" className="shot__link">
+                <Image src="work/topicbz-products.jpg" alt="The topic.bz product list, filtered by category and trade show" width={2000} height={1250} />
+              </a>
               <figcaption>Products, filtered by category and trade show.</figcaption>
             </figure>
           </div>
@@ -50,17 +54,21 @@ export default function Portfolio() {
         <section id="laravelrocks" className="block" aria-labelledby="laravelrocks-title">
           <h2 id="laravelrocks-title">laravelrocks</h2>
           <p>
-            <a href="https://laravelrocks.com" className="link">laravelrocks.com</a> is my Korean-language
-            blog about Laravel. For years it collected tips. Now that Laravel Rust and Laravel Go are in beta,
+            <a href="https://laravelrocks.com" className="link">laravelrocks.com</a> is my blog about
+            Laravel. For years it collected tips. Now that Laravel Rust and Laravel Go are in beta,
             each post takes one feature and puts the PHP, Rust and Go versions side by side.
           </p>
           <div className="shots">
             <figure className="shot">
-              <Image src="work/laravelrocks-home.jpg" alt="The laravelrocks home page: the headline “Laravel, 이제 PHP · Rust · Go” over a list of featured posts" width={2000} height={1250} />
-              <figcaption>The home page, in Korean.</figcaption>
+              <a href="https://laravelrocks.com/" className="shot__link">
+                <Image src="work/laravelrocks-home.jpg" alt="The laravelrocks home page: the headline “Laravel, now in PHP · Rust · Go” over the featured post" width={2000} height={1250} />
+              </a>
+              <figcaption>The home page.</figcaption>
             </figure>
             <figure className="shot">
-              <Image src="work/laravelrocks-post.jpg" alt="A laravelrocks post: a route definition under PHP, Rust and Go tabs" width={2000} height={1250} />
+              <a href="https://laravelrocks.com/posts/hello-world-php-rust-go/" className="shot__link">
+                <Image src="work/laravelrocks-post.jpg" alt="A laravelrocks post: a route definition under PHP, Rust and Go tabs" width={2000} height={1250} />
+              </a>
               <figcaption>A post, with the code under PHP, Rust and Go tabs.</figcaption>
             </figure>
           </div>

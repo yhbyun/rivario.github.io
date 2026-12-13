@@ -24,10 +24,10 @@
   --color-muted: oklch(71% 0.01 250);
   --color-rule: oklch(31% 0.01 250);
   --color-rule-2: oklch(42% 0.012 250);
-  --color-accent: oklch(82% 0.15 80);
-  --color-accent-ink: oklch(18% 0.04 75);
-  --color-accent-soft: oklch(29% 0.05 80);
-  --color-focus: oklch(82% 0.15 80);
+  --color-accent: oklch(64.4% 0.242 29.4); /* Laravel red, #FF2D20 */
+  --color-accent-ink: oklch(99% 0.004 29);
+  --color-accent-soft: oklch(29% 0.07 29);
+  --color-focus: oklch(64.4% 0.242 29.4);
   --color-cool: oklch(77% 0.12 245);
   --color-cool-soft: oklch(29% 0.05 245);
   --color-ok: oklch(76% 0.15 150);

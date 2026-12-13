@@ -13,8 +13,10 @@
 /* Hallmark · dismissed 41 · the light-mode slot sits on the paper colourway (L 98%), not the graphite default the linter resolves; it holds only an image */
 /* Hallmark · added topic.bz (B2B marketplace at Exporum) with its link and two captures of it · supplied by the owner */
 /* Hallmark · reworded "rivario.com" from an h1 in the nav to a home link · F21, the name is now the page's one h1 */
-/* Hallmark · added laravelrocks (the owner's Korean Laravel blog) as a block after topic.bz, with a nav link and two captures (home, a post's PHP/Rust/Go tabs) like topic.bz's · supplied by the owner, who asked for both */
-/* Hallmark · replaced the create-next-app favicon with an amber "r" on graphite (icon.svg, apple-icon.png, favicon.ico) · the dark palette's accent and paper, drawn as strokes so no font has to load */
+/* Hallmark · added laravelrocks (the owner's Laravel blog) as a block after topic.bz, with a nav link and two captures (home, a post's PHP/Rust/Go tabs) like topic.bz's · supplied by the owner, who asked for both */
+/* Hallmark · accent changed from Console's amber to Laravel red (#FF2D20 dark, #c8231a light for 5.4:1 on paper) · the owner works mostly in Laravel and runs laravelrocks; amber came from the theme draw, not from anything about the owner. Used only where the accent already was: the email link, link hover, focus */
+/* Hallmark · replaced the create-next-app favicon with a Laravel-red "r" on graphite (icon.svg, apple-icon.png, favicon.ico) · drawn as strokes so no font has to load */
+/* Hallmark · after a design review: intro padding cut to 64/40px (40px on phones) so the topic.bz captures show on a 1280x800 first screen, as waive 44c intended; links underlined again (Tailwind's preflight had removed the line, so only the coloured email link read as a link), the underline in muted; each capture links to the page it shows; Contact items 24px apart on phones. Kept the 40rem text measure (waive 77) */
 /* Hallmark · dropped the three icon tiles and the skill chips · 3 and 69 name them; their facts are in the About prose */
 @import "tailwindcss";
 @import "./tokens.css";
@@ -33,10 +35,10 @@
   --color-muted: oklch(45% 0.012 60);
   --color-rule: oklch(87% 0.008 70);
   --color-rule-2: oklch(74% 0.01 70);
-  --color-accent: oklch(54% 0.14 70);
+  --color-accent: oklch(53.8% 0.2 29.1); /* Laravel red darkened to #c8231a: #FF2D20 is 3.5:1 on paper */
   --color-accent-ink: oklch(99% 0.004 85);
-  --color-accent-soft: oklch(92% 0.04 80);
-  --color-focus: oklch(54% 0.14 70);
+  --color-accent-soft: oklch(93% 0.035 29);
+  --color-focus: oklch(53.8% 0.2 29.1);
   --color-cool: oklch(50% 0.14 250);
   --color-cool-soft: oklch(93% 0.03 245);
 }
@@ -62,7 +64,7 @@
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn--icon { min-height: 36px; min-width: 36px; padding: var(--space-xs); }
-.link { text-decoration-color: var(--color-rule-2); transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
+.link { text-decoration-line: underline; text-decoration-color: var(--color-muted); transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
 .link:hover { color: var(--color-accent); text-decoration-color: currentColor; }
 .link:active { color: var(--color-ink); }
 .link--strong { color: var(--color-accent); text-decoration-color: currentColor; font-weight: 500; }
@@ -70,7 +72,7 @@
 /* Text */
 .intro { max-width: 40rem; }
 .block > h2, .block > p, .block > dl { max-width: 40rem; }
-.intro { padding-block: var(--space-3xl) var(--space-2xl); display: grid; gap: var(--space-md); }
+.intro { padding-block: var(--space-2xl) var(--space-xl); display: grid; gap: var(--space-md); }
 .intro h1 { font-size: var(--text-3xl); max-width: none; margin-top: var(--space-md); }
 .intro .lead { color: var(--color-ink-2); max-width: none; }
 .portrait { width: 88px; aspect-ratio: 1; border-radius: 50%; }
@@ -82,7 +84,8 @@
 /* Captures: wider than the text, in colour, a 1px edge */
 .shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); margin-top: var(--space-lg); }
 .shot { margin: 0; display: grid; gap: var(--space-xs); min-width: 0; }
-.shot img { width: 100%; height: auto; border-radius: var(--radius-pill); outline: var(--rule-hair) solid var(--color-rule); outline-offset: -1px; }
+.shot__link { display: block; border-radius: var(--radius-pill); }
+.shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-pill); outline: var(--rule-hair) solid var(--color-rule); outline-offset: -1px; }
 .shot figcaption { font-size: var(--text-sm); color: var(--color-muted); }
 
 /* Bookmarks: a two-column list of saved pages, screenshots in colour like the captures */
@@ -108,7 +111,8 @@
 
 @media (max-width: 40rem) {
   .shots, .marks { grid-template-columns: minmax(0, 1fr); }
-  .intro { padding-top: var(--space-2xl); }
+  .intro { padding-top: var(--space-xl); }
+  .contact { gap: var(--space-lg); }
   .contact > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 /* Narrow phones: four links and the toggle do not fit beside the wordmark. The wordmark and the
