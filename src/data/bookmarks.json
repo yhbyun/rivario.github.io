@@ -1,6 +1,52 @@
 {
-  "exportedAt": "2026-12-11T08:10:53.723Z",
+  "exportedAt": "2026-12-14T13:00:08.208Z",
   "bookmarks": [
+    {
+      "url": "https://github.com/xikhar/pixelcore",
+      "title": "GitHub - xikhar/pixelcore: An Agent Skill for making pixel art games and animations",
+      "description": "An Agent Skill for making pixel art games and animations - xikhar/pixelcore",
+      "tags": [
+        "pixel",
+        "skill"
+      ],
+      "createdAt": "2026-12-13T14:27:06.459Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/tBlvoqqT9DXTqaEn_v1iMQ.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
+    {
+      "url": "https://monid.ai/lp/free-social-api",
+      "title": "Free Social API.",
+      "description": "Reddit, TikTok and YouTube for your agent, $0.00 a call. One key, no subscriptions.",
+      "tags": [
+        "#api",
+        "#free",
+        "#social"
+      ],
+      "createdAt": "2026-12-13T14:24:39.987Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/A4cVVmEx_nOi5gkiYPgLQg.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
+    {
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "title": "GitHub - ACE-Music/ACE-Music-V1-Flash: ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
+      "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++. - ACE-Music/ACE-M...",
+      "tags": [
+        "#model",
+        "#music"
+      ],
+      "createdAt": "2026-12-13T13:58:02.487Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/ho83OuCyF9HKxD-Onxyn5Q.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
     {
       "url": "https://www.youtube.com/watch?v=vXrTBF366WA",
       "title": "클로드코드 천재 엔지니어가 알려주는 미친 인사이트(feat. 애디 오스마니)",
