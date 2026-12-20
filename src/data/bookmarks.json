@@ -1,6 +1,34 @@
 {
-  "exportedAt": "2026-12-14T13:00:08.208Z",
+  "exportedAt": "2026-12-20T13:00:07.492Z",
   "bookmarks": [
+    {
+      "url": "https://github.com/web-casa/divemakeup",
+      "title": "GitHub - web-casa/divemakeup: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
+      "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows &amp; Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Oll...",
+      "tags": [
+        "skydive"
+      ],
+      "createdAt": "2026-12-20T12:48:55.661Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/A1-daZFuC0Wf5Fuz4sOosg.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
+    {
+      "url": "https://saadkamal.github.io/opensky/",
+      "title": "Opensky — The best open-source alternative to OpenAI Skydive",
+      "description": "Open apps, click, scroll and type by voice or text on macOS, Windows and Linux. Choose ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+      "tags": [
+        "skydive"
+      ],
+      "createdAt": "2026-12-20T12:43:06.042Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/nX_38S8QzDE4KtznMR0zrA.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
     {
       "url": "https://github.com/xikhar/pixelcore",
       "title": "GitHub - xikhar/pixelcore: An Agent Skill for making pixel art games and animations",
