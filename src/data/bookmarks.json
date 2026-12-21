@@ -1,6 +1,22 @@
 {
-  "exportedAt": "2026-12-20T13:00:07.492Z",
+  "exportedAt": "2026-12-21T13:00:07.068Z",
   "bookmarks": [
+    {
+      "url": "https://github.com/mflux-community/mflux",
+      "title": "GitHub - mflux-community/mflux: Apple MLX native implementations of state-of-the-art generative image & video models",
+      "description": "Apple MLX native implementations of state-of-the-art generative image & video models - mflux-community/mflux",
+      "tags": [
+        "image",
+        "mac",
+        "mlx"
+      ],
+      "createdAt": "2026-12-21T06:38:40.394Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/h6_fswOAsxY5ULs137uJSA.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
     {
       "url": "https://github.com/web-casa/divemakeup",
       "title": "GitHub - web-casa/divemakeup: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
