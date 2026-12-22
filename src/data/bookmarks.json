@@ -1,6 +1,73 @@
 {
-  "exportedAt": "2026-12-21T13:00:07.068Z",
+  "exportedAt": "2026-12-22T13:00:07.881Z",
   "bookmarks": [
+    {
+      "url": "https://github.com/ylynfatt/release-watchlist/tree/5bb6554f50842fa5262c3bdfa9ff980b968e272e",
+      "title": "GitHub - ylynfatt/release-watchlist at 5bb6554f50842fa5262c3bdfa9ff980b968e272e",
+      "description": "Contribute to ylynfatt/release-watchlist development by creating an account on GitHub.",
+      "tags": [
+        "laravek",
+        "rust",
+        "tutorial"
+      ],
+      "createdAt": "2026-12-22T02:07:56.785Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/hhCNalXwhmIQ-P-gazTMbQ.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
+    {
+      "url": "https://github.com/jakub-lipinski/oxidize-for-laravel",
+      "title": "GitHub - jakub-lipinski/oxidize-for-laravel: Run a Laravel PHP app and a Laravel Rust app on one domain, with shared sessions, auth and queues. Move routes to Rust one at a time.",
+      "description": "Run a Laravel PHP app and a Laravel Rust app on one domain, with shared sessions, auth and queues. Move routes to Rust one at a time. - jakub-lipinski/oxidize-for-laravel",
+      "tags": [
+        "laravel",
+        "rust"
+      ],
+      "createdAt": "2026-12-22T01:58:15.389Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/BaUFdEY5uFnPWxbSc7A9AA.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
+    {
+      "url": "https://github.com/halogenhq/halogen",
+      "title": "GitHub - halogenhq/halogen: Open-source admin panels for Laravel.",
+      "description": "Open-source admin panels for Laravel. Contribute to halogenhq/halogen development by creating an account on GitHub.",
+      "tags": [
+        "admin",
+        "filament",
+        "go",
+        "laravel",
+        "rust"
+      ],
+      "createdAt": "2026-12-22T01:57:43.993Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/HLCTgnqXSMDEEDC6QidIoA.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
+    {
+      "url": "https://laravel-news.com/progress-laravel-job-tracking",
+      "title": "Progress: Track Laravel Jobs and Item History",
+      "description": "Progress tracks Laravel jobs and imports with Eloquent models. Count processed records, inspect failures, and let the package manage job status.",
+      "tags": [
+        "eloquent",
+        "import",
+        "laravel",
+        "package",
+        "progress"
+      ],
+      "createdAt": "2026-12-22T01:46:04.538Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/BSP9n1yielPkFgvU0XbIoA.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
     {
       "url": "https://github.com/mflux-community/mflux",
       "title": "GitHub - mflux-community/mflux: Apple MLX native implementations of state-of-the-art generative image & video models",
