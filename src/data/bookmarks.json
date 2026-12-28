@@ -1,6 +1,20 @@
 {
-  "exportedAt": "2026-12-23T13:00:06.343Z",
+  "exportedAt": "2026-12-28T13:00:06.837Z",
   "bookmarks": [
+    {
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "title": "GitHub - Leonxlnx/cinetic: Cinematic launch films and motion design from code, directed by your coding agent.",
+      "description": "Cinematic launch films and motion design from code, directed by your coding agent. - Leonxlnx/cinetic",
+      "tags": [
+        "#cinema #video #skill"
+      ],
+      "createdAt": "2026-12-27T15:42:13.661Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/DQacZ3ndYxJQtrXlLuZyKA.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
     {
       "url": "https://jvisualschool.github.io/LemmingsR/",
       "title": "Lemmings R",
