@@ -1,12 +1,43 @@
 {
-  "exportedAt": "2026-12-28T13:00:06.837Z",
+  "exportedAt": "2027-01-02T13:00:06.278Z",
   "bookmarks": [
+    {
+      "url": "https://github.com/amosblomqvist/learnharness",
+      "title": "GitHub - amosblomqvist/learnharness: Agent harness for learning difficult things.",
+      "description": "Agent harness for learning difficult things. Contribute to amosblomqvist/learnharness development by creating an account on GitHub.",
+      "tags": [
+        "agent",
+        "harness"
+      ],
+      "createdAt": "2027-01-02T11:01:38.672Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/bGU4zhKURPVifzQJEdCh5w.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
+    {
+      "url": "https://github.com/ersinkoc/phonebox",
+      "title": "GitHub - ersinkoc/phonebox: Turn an old Android phone into a desk panel and touch control deck for Windows, Linux and macOS: over 160 widgets and 35 templates for PC stats, AI coding quotas and sessions, media, smart home and automation, in 25 languages. USB or paired Wi-Fi; no root, no account, no…",
+      "description": "Turn an old Android phone into a desk panel and touch control deck for Windows, Linux and macOS: over 160 widgets and 35 templates for PC stats, AI coding quotas and sessions, media, smart home and...",
+      "tags": [
+        "phone"
+      ],
+      "createdAt": "2027-01-02T10:59:12.224Z",
+      "thumbnail": {
+        "src": "/bookmarks/thumbs/0LD5U0GBcMo82oiiMxiVTQ.jpg",
+        "height": 400,
+        "width": 640
+      }
+    },
     {
       "url": "https://github.com/Leonxlnx/cinetic",
       "title": "GitHub - Leonxlnx/cinetic: Cinematic launch films and motion design from code, directed by your coding agent.",
       "description": "Cinematic launch films and motion design from code, directed by your coding agent. - Leonxlnx/cinetic",
       "tags": [
-        "#cinema #video #skill"
+        "cinema",
+        "skill",
+        "video"
       ],
       "createdAt": "2026-12-27T15:42:13.661Z",
       "thumbnail": {
@@ -160,9 +191,9 @@
       "title": "Free Social API.",
       "description": "Reddit, TikTok and YouTube for your agent, $0.00 a call. One key, no subscriptions.",
       "tags": [
-        "#api",
-        "#free",
-        "#social"
+        "api",
+        "free",
+        "social"
       ],
       "createdAt": "2026-12-13T14:24:39.987Z",
       "thumbnail": {
@@ -261,7 +292,7 @@
       "title": "Your one-stop shop for wholesale - Faire",
       "description": "Faire is the platform connecting thousands of brands and retailers worldwide.",
       "tags": [
-        "#b2b",
+        "b2b",
         "wholesale"
       ],
       "createdAt": "2026-12-06T13:10:27.557Z",
